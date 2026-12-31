@@ -15,7 +15,8 @@
 
   <style>
     :root {
-      --color-bg: #faf7f2;         /* 溫潤米白背景 */
+      --color-bg: #fdfbf7;         /* 溫潤暖白米色基底 */
+      --color-bg-alt: #f7f3ed;     /* 次階柔和米色 */
       --color-text: #5c4b3c;       /* 主文字深暖棕 */
       --color-text-sub: #7c6c5d;   /* 次要文字 */
       --color-warm: #d4a373;       /* 主強調色暖沙金 */
@@ -32,6 +33,12 @@
     body {
       font-family: var(--font-zh);
       background-color: var(--color-bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(212, 163, 115, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 42%, rgba(141, 163, 153, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 18% 78%, rgba(141, 163, 153, 0.09) 0%, transparent 40%),
+        linear-gradient(180deg, #fdfbf7 0%, #f7f3ed 52%, #fdfbf7 100%);
+      background-attachment: fixed;
       color: var(--color-text);
       line-height: 1.85;
       overflow-x: hidden;
@@ -98,13 +105,15 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(250, 247, 242, 0.45) 0%,
-        rgba(250, 247, 242, 0.58) 45%,
-        rgba(250, 247, 242, 0.92) 92%,
-        #faf7f2 100%
-      );
+      background:
+        radial-gradient(circle at 50% 35%, rgba(212, 163, 115, 0.14) 0%, transparent 58%),
+        linear-gradient(
+          180deg,
+          rgba(253, 251, 247, 0.42) 0%,
+          rgba(247, 243, 237, 0.56) 48%,
+          rgba(253, 251, 247, 0.92) 92%,
+          #fdfbf7 100%
+        );
     }
 
     /* 微光倒數卡片 */
@@ -239,13 +248,13 @@
       </a>
       <ul class="flex items-center gap-4 sm:gap-8 list-none">
         <li>
-          <a href="#top" class="nav-link text-xs sm:text-sm tracking-[0.15em] text-[#5c4b3c] whitespace-nowrap">首頁</a>
+          <a href="#gallery" class="nav-link text-xs sm:text-sm tracking-[0.15em] text-[#5c4b3c] whitespace-nowrap">關於我們</a>
         </li>
         <li>
           <a href="#details" class="nav-link text-xs sm:text-sm tracking-[0.15em] text-[#5c4b3c] whitespace-nowrap">婚禮詳情</a>
         </li>
         <li>
-          <a href="#rsvp" class="nav-link text-xs sm:text-sm tracking-[0.15em] text-[#5c4b3c] whitespace-nowrap">出席回覆</a>
+          <a href="#rsvp" class="nav-link text-xs sm:text-sm tracking-[0.15em] text-[#5c4b3c] whitespace-nowrap">出席回函</a>
         </li>
       </ul>
     </nav>
@@ -319,7 +328,7 @@
     </div>
   </section>
 
-  <!-- 3. 新人介紹 / 浪漫相片畫廊（恢復 3 張暖色調婚禮/情侶意境照） -->
+  <!-- 3. 關於我們 / 我們的幸福篇章（無下方 3 張相片畫廊，含靈魂標語） -->
   <section id="gallery" class="max-w-5xl mx-auto pt-20 pb-10 px-4 sm:px-6">
     <div class="text-center mb-12">
       <span class="font-en text-sm sm:text-base tracking-[0.28em] text-[#8da399] uppercase block mb-2">
@@ -329,56 +338,12 @@
         我們的幸福篇章
       </h2>
       <div class="w-12 h-px bg-[#d4a373] mx-auto mt-4"></div>
-      <p class="text-sm sm:text-base text-[#7c6c5d] mt-5 max-w-xl mx-auto leading-relaxed">
+      <p class="text-base sm:text-lg text-[#5c4b3c] font-medium tracking-[0.12em] mt-6 max-w-2xl mx-auto leading-loose">
+        「初見彼此就知道你是我的幸福，每一次的過往只為遇見你」
+      </p>
+      <p class="text-sm sm:text-base text-[#7c6c5d] mt-4 max-w-xl mx-auto leading-relaxed">
         在最溫柔的春日陽光裡，我們決定牽起彼此的手，走進人生的下一個篇章。誠摯邀請您共同見證這份喜悅。
       </p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
-      <!-- 照片 1 -->
-      <figure class="gallery-card rounded-3xl overflow-hidden bg-white p-2.5">
-        <div class="overflow-hidden rounded-2xl aspect-[4/5]">
-          <img
-            src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80"
-            alt="浪漫牽手婚禮剪影"
-            class="gallery-img w-full h-full object-cover"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x750/ebe3d5/5c4b3c?text=Forever+Love';"
-          >
-        </div>
-        <figcaption class="text-center pt-3 pb-1 text-xs sm:text-sm tracking-[0.18em] text-[#7c6c5d]">
-          <span class="font-en italic text-[#d4a373] mr-1">01.</span> 攜手相伴
-        </figcaption>
-      </figure>
-
-      <!-- 照片 2 -->
-      <figure class="gallery-card rounded-3xl overflow-hidden bg-white p-2.5">
-        <div class="overflow-hidden rounded-2xl aspect-[4/5]">
-          <img
-            src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
-            alt="暖陽下的幸福合影"
-            class="gallery-img w-full h-full object-cover"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x750/e5e8e4/5c4b3c?text=Sweet+Moment';"
-          >
-        </div>
-        <figcaption class="text-center pt-3 pb-1 text-xs sm:text-sm tracking-[0.18em] text-[#7c6c5d]">
-          <span class="font-en italic text-[#d4a373] mr-1">02.</span> 暖陽微風
-        </figcaption>
-      </figure>
-
-      <!-- 照片 3 -->
-      <figure class="gallery-card rounded-3xl overflow-hidden bg-white p-2.5">
-        <div class="overflow-hidden rounded-2xl aspect-[4/5]">
-          <img
-            src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80"
-            alt="婚禮捧花與誓言"
-            class="gallery-img w-full h-full object-cover"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x750/f2e9e1/5c4b3c?text=Our+Promise';"
-          >
-        </div>
-        <figcaption class="text-center pt-3 pb-1 text-xs sm:text-sm tracking-[0.18em] text-[#7c6c5d]">
-          <span class="font-en italic text-[#d4a373] mr-1">03.</span> 永恆約定
-        </figcaption>
-      </figure>
     </div>
   </section>
 
