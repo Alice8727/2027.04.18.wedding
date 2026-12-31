@@ -142,7 +142,7 @@
 
     /* 音樂浮動按鈕毛玻璃 */
     .music-btn {
-      background: rgba(253, 251, 247, 0.78);
+      background: rgba(253, 251, 247, 0.82);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(212, 163, 115, 0.45);
@@ -473,13 +473,20 @@
     <p>With Love &amp; Gratitude</p>
   </footer>
 
-  <!-- 右下角背景音樂播放控制按鈕（Morandi 暖陽毛玻璃質感 + 旋轉唱片動畫） -->
-  <!-- 請將您的 Ed Sheeran〈Perfect〉音檔命名為 perfect.mp3，並與此 index.html 放在同一個資料夾 -->
-  <audio id="bg-music" src="perfect.mp3" loop preload="auto"></audio>
+  <!-- 右下角背景音樂播放控制按鈕（自動支援 perfect.mp3 與 perfect.mp3.mp3） -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="perfect.mp3" type="audio/mpeg" />
+    <source src="perfect.mp3.mp3" type="audio/mpeg" />
+  </audio>
+
+  <input type="file" id="manual-audio-picker" accept="audio/*" class="hidden" />
 
   <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
-    <div id="music-toast" class="hidden px-3 py-1.5 rounded-full bg-white/90 border border-morandi-sand/30 shadow text-xs text-morandi-ink whitespace-nowrap">
-      請確認資料夾內已放入 perfect.mp3
+    <div id="music-toast" class="hidden max-w-xs px-3.5 py-2.5 rounded-2xl bg-white/95 border border-morandi-sand/40 shadow-lg text-xs text-morandi-ink leading-relaxed">
+      <p class="mb-1.5">找不到同資料夾內的音樂檔（請確認檔名為 <code class="bg-morandi-linen px-1 rounded">perfect.mp3</code>）。</p>
+      <button id="pick-local-btn" type="button" class="text-morandi-sand font-semibold underline">
+        點此手動選擇電腦裡的音樂檔測試播放
+      </button>
     </div>
     <button
       id="music-toggle"
@@ -562,30 +569,57 @@
       }
     });
 
-    // 5. 右下角背景音樂控制
+    // 5. 右下角背景音樂控制（含手動選檔救援）
     const music = document.getElementById('bg-music');
     const musicToggle = document.getElementById('music-toggle');
     const musicDisc = document.getElementById('music-disc');
     const musicStatus = document.getElementById('music-status');
     const musicToast = document.getElementById('music-toast');
+    const pickLocalBtn = document.getElementById('pick-local-btn');
+    const manualAudioPicker = document.getElementById('manual-audio-picker');
     let isPlaying = false;
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        musicDisc.classList.remove('record-paused');
+        musicStatus.textContent = '播放中 · 暫停';
+        musicToast.classList.add('hidden');
+      } else {
+        musicDisc.classList.add('record-paused');
+        musicStatus.textContent = '已暫停 · 播放';
+      }
+    }
 
     musicToggle.addEventListener('click', () => {
       if (!isPlaying) {
         music.play().then(() => {
-          isPlaying = true;
-          musicDisc.classList.remove('record-paused');
-          musicStatus.textContent = '播放中 · 暫停';
-          musicToast.classList.add('hidden');
+          setPlayingUI(true);
         }).catch(() => {
           musicToast.classList.remove('hidden');
-          setTimeout(() => musicToast.classList.add('hidden'), 3500);
         });
       } else {
         music.pause();
-        isPlaying = false;
-        musicDisc.classList.add('record-paused');
-        musicStatus.textContent = '已暫停 · 播放';
+        setPlayingUI(false);
+      }
+    });
+
+    pickLocalBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      manualAudioPicker.click();
+    });
+
+    manualAudioPicker.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const objectUrl = URL.createObjectURL(file);
+        music.src = objectUrl;
+        music.load();
+        music.play().then(() => {
+          setPlayingUI(true);
+        }).catch(() => {
+          alert('瀏覽器無法播放此音檔，請確認檔案是否為標準的 MP3 格式。');
+        });
       }
     });
   </script>
