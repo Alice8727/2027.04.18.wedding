@@ -476,18 +476,16 @@
     <p>With Love &amp; Gratitude</p>
   </footer>
 
-  <!-- 右下角背景音樂播放控制按鈕（自動支援 perfect.wav 與 perfect.mp3） -->
+  <!-- 右下角背景音樂播放控制按鈕 -->
   <audio id="bg-music" loop preload="auto">
-    <source src="perfect.wav" type="audio/wav" />
     <source src="perfect.mp3" type="audio/mpeg" />
-    <source src="perfect.mp3.mp3" type="audio/mpeg" />
   </audio>
 
   <input type="file" id="manual-audio-picker" accept="audio/*" class="hidden" />
 
   <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
     <div id="music-toast" class="hidden max-w-xs px-3.5 py-2.5 rounded-2xl bg-white/95 border border-morandi-sand/40 shadow-lg text-xs text-morandi-ink leading-relaxed">
-      <p class="mb-1.5">找不到同資料夾內的音樂檔（請確認檔名為 <code class="bg-morandi-linen px-1 rounded">perfect.wav</code> 或 <code class="bg-morandi-linen px-1 rounded">perfect.mp3</code>）。</p>
+      <p class="mb-1.5">找不到同資料夾內的音樂檔（請確認檔名為 <code class="bg-morandi-linen px-1 rounded">perfect.mp3</code>）。</p>
       <button id="pick-local-btn" type="button" class="text-morandi-sand font-semibold underline">
         點此手動選擇電腦裡的音樂檔測試播放
       </button>
